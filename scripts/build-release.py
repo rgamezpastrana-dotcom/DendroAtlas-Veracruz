@@ -7,7 +7,7 @@ import json
 import re
 ROOT=Path(__file__).resolve().parents[1]
 version=json.loads((ROOT/"package.json").read_text())["version"]
-ordered=("config.js","geo.js","boundary-geometry.js","map.js","boundary.js","app.js")
+ordered=("config.js","geo.js","boundary-geometry.js","map.js","boundary.js","catalog-data.js","catalog.js","app.js")
 parts=[f"// DendroAtlas Veracruz v{version}; generado por scripts/build-release.py.\n"]
 for name in ordered:
     src=(ROOT/"src"/name).read_text()

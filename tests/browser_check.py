@@ -7,6 +7,7 @@ from urllib.parse import urlparse
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 import base64
+import csv
 import contextlib
 import functools
 import shutil
@@ -81,16 +82,98 @@ try:
         print("PASS: zoom, centrado, desplazamiento por teclado y arrastre")
         desktop.get_by_role("button",name="Fuentes de datos").click()
         expect(desktop.locator("#panel-sources")).to_be_visible()
-        assert desktop.locator(".source-card").count()==7
+        assert desktop.locator(".source-card").count()==8
         expect(desktop.locator("#panel-map")).to_be_hidden()
         desktop.get_by_role("button",name="Auditoría").click()
         expect(desktop.locator("#panel-audit")).to_be_visible()
         desktop.get_by_role("button",name="Mapa",exact=True).click()
         expect(desktop.locator("#panel-map")).to_be_visible()
-        print("PASS: navegación entre los tres módulos y siete fuentes documentales")
-        assert desktop.locator(".data-status strong").all_text_contents()==["—","—"]
+        print("PASS: navegación entre mapa, fuentes y auditoría; ocho fuentes documentales")
+        expect(desktop.locator("#catalog-context-count")).to_have_text("1,375")
+        assert desktop.locator(".data-status strong").all_text_contents()==["1,375","—"]
+        desktop.get_by_role("button",name="Explorar catálogo").click()
+        expect(desktop.get_by_role("heading",name="Catálogo de especies")).to_be_visible()
+        expect(desktop.locator("#catalog-count")).to_have_text("1,375")
+        expect(desktop.locator("#catalog-family-count")).to_have_text("119")
+        expect(desktop.locator("#catalog-genus-count")).to_have_text("482")
+        assert desktop.locator("#catalog-rows tr").count()==25
+        expect(desktop.locator("#catalog-page")).to_have_text("Página 1 de 55")
+        desktop.locator("#catalog-next").click()
+        expect(desktop.locator("#catalog-page")).to_have_text("Página 2 de 55")
+        desktop.locator("#catalog-prev").click()
+        desktop.locator("#catalog-size").select_option("50")
+        assert desktop.locator("#catalog-rows tr").count()==50
+        expect(desktop.locator("#catalog-page")).to_have_text("Página 1 de 28")
+        desktop.locator("#catalog-size").select_option("25")
+        print("PASS: catálogo local verificado, recuentos y paginación")
+        desktop.locator("#catalog-family").select_option("Fagaceae")
+        assert desktop.locator("#catalog-genus option").all_text_contents()==["Todos los géneros","Fagus","Quercus"]
+        desktop.locator("#catalog-genus").select_option("Quercus")
+        expect(desktop.locator("#catalog-count")).to_have_text("48")
+        desktop.locator("#catalog-search").fill("GERMÁNA")
+        expect(desktop.locator("#catalog-count")).to_have_text("1")
+        desktop.get_by_role("button",name="Ver ficha de Quercus germana").click()
+        expect(desktop.locator("#catalog-detail-name")).to_have_text("Quercus germana")
+        expect(desktop.locator("#catalog-detail-fields")).to_contain_text("T2020-1772")
+        expect(desktop.locator("#catalog-detail-fields")).to_contain_text("No consultadas")
+        desktop.get_by_role("button",name="Cerrar ficha").click()
+        expect(desktop.locator("#catalog-detail")).to_be_hidden()
+        desktop.locator("#catalog-search").fill("taxon_inexistente")
+        expect(desktop.locator("#catalog-empty")).to_be_visible()
+        expect(desktop.locator("#catalog-export")).to_be_disabled()
+        desktop.get_by_role("button",name="Limpiar filtros").click()
+        expect(desktop.locator("#catalog-count")).to_have_text("1,375")
+        desktop.locator("#catalog-search").fill("Rhizophora x harrisonii")
+        expect(desktop.locator("#catalog-count")).to_have_text("1")
+        expect(desktop.locator(".catalog-hybrid")).to_have_text("Híbrido nominal")
+        desktop.get_by_role("button",name="Limpiar filtros").click()
+        desktop.locator("#catalog-family").select_option("Fabaceae")
+        expect(desktop.locator("#catalog-count")).to_have_text("225")
+        with desktop.expect_download() as download_info:
+            desktop.get_by_role("button",name="Descargar CSV").click()
+        download=download_info.value
+        assert download.suggested_filename=="DendroAtlas_Veracruz_Tellez2020_seleccion.csv"
+        with open(download.path(),encoding="utf-8-sig",newline="") as f:
+            exported=list(csv.DictReader(f))
+        assert len(exported)==225 and all(row["familia_fuente"]=="Fabaceae" for row in exported)
+        assert len({row["id_catalogo"] for row in exported})==225
+        desktop.get_by_role("button",name="Limpiar filtros").click()
+        desktop.locator(".catalog-richness summary").click()
+        expect(desktop.locator("#catalog-ranking .catalog-ranking-label").first).to_have_text("Fabaceae")
+        expect(desktop.locator("#catalog-ranking .catalog-ranking-value").first).to_have_text("225")
+        desktop.locator("#catalog-group").select_option("genero_fuente")
+        expect(desktop.locator("#catalog-ranking .catalog-ranking-label").first).to_have_text("Quercus")
+        expect(desktop.locator("#catalog-ranking .catalog-ranking-value").first).to_have_text("48")
+        desktop.locator("#catalog-ranking-more").click()
+        assert desktop.locator("#catalog-ranking .catalog-ranking-row").count()==482
+        desktop.locator("#catalog-ranking-more").click()
+        assert desktop.locator("#catalog-ranking .catalog-ranking-row").count()==8
+        desktop.locator(".catalog-richness summary").click()
+        print("PASS: filtros combinados, búsqueda, ficha, selección vacía, híbridos, riqueza y descarga CSV completa")
+        # El cambio de paneles no destruye el mapa ni el estado del límite.
+        desktop.locator("#boundary-visible").uncheck()
+        desktop.get_by_role("button",name="Mapa",exact=True).click()
+        expect(desktop.locator("#boundary-legend")).to_be_hidden()
+        desktop.locator("#boundary-visible").check()
+        expect(desktop.locator("#boundary-legend")).to_be_visible()
         assert not errors, errors
-        print("PASS: sin errores JavaScript ni datos de biodiversidad simulados")
+        print("PASS: sin errores JavaScript; estado cartográfico preservado")
+        # Error del archivo, recuperación e independencia respecto del mapa.
+        failed=browser.new_page(viewport={"width":1280,"height":800})
+        failed.route(tile_pattern,lambda route:route.abort())
+        dataset_pattern="**/data/catalog/catalogo-veracruz-2020-v0.1.0.json*"
+        failed.route(dataset_pattern,lambda route:route.abort())
+        failed.goto(url)
+        expect(failed.locator("#boundary-status")).to_contain_text("Cargado y verificado",timeout=15000)
+        failed.get_by_role("button",name="Explorar catálogo").click()
+        expect(failed.locator("#catalog-error")).to_be_visible()
+        expect(failed.locator("#catalog-context-count")).to_have_text("—")
+        expect(failed.locator("#catalog-export")).to_be_disabled()
+        failed.unroute(dataset_pattern)
+        failed.get_by_role("button",name="Reintentar carga").click()
+        expect(failed.locator("#catalog-count")).to_have_text("1,375",timeout=15000)
+        failed.close()
+        print("PASS: error de carga controlado, reintento y mapa independiente")
         mobile = browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
         mobile.route(tile_pattern,lambda route:route.abort())
         mobile.goto(url)
@@ -99,13 +182,37 @@ try:
         assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "desbordamiento horizontal"
         mobile.get_by_role("button",name="Fuentes de datos").click()
         expect(mobile.locator("#panel-sources")).to_be_visible()
-        print("PASS: navegación y diseño móvil (390 px), sin desbordamiento horizontal")
+        mobile.get_by_role("button",name="Catálogo de especies").click()
+        expect(mobile.locator("#catalog-count")).to_have_text("1,375",timeout=15000)
+        assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "desbordamiento catálogo móvil"
+        mobile.locator("#catalog-family").select_option("Fagaceae")
+        mobile.locator("#catalog-genus").select_option("Quercus")
+        expect(mobile.locator("#catalog-count")).to_have_text("48")
+        mobile.locator("#catalog-search").fill("germana")
+        mobile.get_by_role("button",name="Ver ficha de Quercus germana").click()
+        expect(mobile.locator("#catalog-detail-name")).to_have_text("Quercus germana")
+        assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "desbordamiento ficha móvil"
+        print("PASS: navegación y catálogo móvil (390 px), sin desbordamiento horizontal")
+        # Prueba de ancho de portátil, resolución habitual de usuarios.
+        laptop=browser.new_page(viewport={"width":1366,"height":768})
+        laptop.route(tile_pattern,lambda route:route.abort())
+        laptop.goto(url)
+        laptop.get_by_role("button",name="Explorar catálogo").click()
+        expect(laptop.locator("#catalog-count")).to_have_text("1,375")
+        assert laptop.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "desbordamiento portátil"
+        laptop.close()
+        print("PASS: catálogo en portátil (1366 × 768)")
         if (project.parent / "screenshots").exists():
             desktop.unroute(tile_pattern)
             desktop.route(tile_pattern,lambda route:route.abort())
             desktop.reload()
             expect(desktop.locator("#map-status")).to_contain_text("no disponible")
             desktop.screenshot(path=str(project.parent/"screenshots"/"desktop.png"),full_page=True)
+            desktop.get_by_role("button",name="Explorar catálogo").click()
+            expect(desktop.locator("#catalog-count")).to_have_text("1,375")
+            desktop.screenshot(path=str(project.parent/"screenshots"/"catalog-desktop.png"),full_page=False)
+            mobile.get_by_role("button",name="Limpiar filtros").click()
+            mobile.screenshot(path=str(project.parent/"screenshots"/"catalog-mobile.png"),full_page=False)
             mobile.get_by_role("button",name="Mapa",exact=True).click()
             mobile.screenshot(path=str(project.parent/"screenshots"/"mobile.png"),full_page=True)
         browser.close()

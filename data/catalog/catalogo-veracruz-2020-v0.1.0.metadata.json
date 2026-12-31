@@ -1,0 +1,36 @@
+{
+  "version_datos": "0.1.0",
+  "etapa_datos": "2A.1",
+  "archivo": "catalogo-veracruz-2020-v0.1.0.json",
+  "sha256": "6fbfaf847eb0e1b9c4b2b320bca2e7e6949a729ad916403094400a489cad961b",
+  "conteos": {
+    "entradas": 1375,
+    "familias": 119,
+    "generos": 482,
+    "hibridos": 1
+  },
+  "fuente": {
+    "titulo": "Native trees of Mexico: diversity, distribution, uses and conservation",
+    "autores": "Téllez et al. (2020)",
+    "publicacion": "PeerJ 8:e9898",
+    "doi_articulo": "10.7717/peerj.9898",
+    "doi_anexo": "10.7717/peerj.9898/supp-3",
+    "archivo_original": "peerj-08-9898-s003.docx",
+    "sha256_original": "3ceea6475c04a21c3a5873ce353cb1cb2faf53155e578fcd0249cb470698f55f",
+    "licencia": "CC BY 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "referencia_2025": {
+    "especies": 1347,
+    "familias": 118,
+    "generos": 478,
+    "doi": "10.1007/s10457-025-01155-2",
+    "nominal_completa": false
+  },
+  "estados_verificacion": {
+    "taxonomia": "pendiente",
+    "natividad_veracruz": "pendiente_validacion_independiente",
+    "presencias": "no_consultadas"
+  },
+  "nota": "Catálogo bibliográfico de árboles nativos de México con distribución explícita VER; no equivale a lista definitiva de árboles nativos del estado ni a registros georreferenciados."
+}

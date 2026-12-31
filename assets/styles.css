@@ -19,3 +19,84 @@
 .boundary-control input{accent-color:#19523e;margin:0;width:15px;height:15px}
 .boundary-control p{margin:7px 0;font-size:11px}
 .boundary-control a{font-size:11px}
+
+/* Etapa 2A.2 — catálogo bibliográfico. Diseño adaptable, sin ampliación del ancho máximo. */
+[hidden]{display:none!important}
+.primary-button{border:1px solid #19523e;border-radius:6px;background:#19523e;color:#fff;padding:10px 14px;font-weight:650;font-size:13px;white-space:nowrap}
+.primary-button:hover{background:#123e2e}
+.primary-button:disabled,.secondary-button:disabled{opacity:.5;cursor:not-allowed}
+.catalog-message,.catalog-note{border:1px solid #d2dfd5;border-radius:8px;background:#f8fbf8;padding:14px 16px;font-size:13px;line-height:1.55;margin:0 0 14px}
+.catalog-message p,.catalog-note p{margin:5px 0 0}
+.catalog-error{border-color:#d6b7ae;background:#fff6f3;color:#843b28}
+.catalog-note strong{color:#174c36}
+.catalog-note p{color:#53685a}
+.catalog-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.catalog-stats article{border:1px solid var(--line);background:#fff;border-radius:8px;padding:15px 14px;min-width:0;display:grid;gap:6px}
+.catalog-stats span{font-size:12px;color:#53685a}
+.catalog-stats strong{font-size:31px;letter-spacing:-.9px;line-height:1.04;font-variant-numeric:tabular-nums;color:#19523e}
+.catalog-stats small{font-size:11px;color:var(--muted);line-height:1.4}
+.catalog-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:14px;min-width:0}
+.catalog-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px 12px;align-items:end}
+.catalog-search{grid-column:1/-1}
+.catalog-filters label,.catalog-table-heading label,.ranking-toolbar label{display:grid;gap:5px;font-size:12px;font-weight:650;color:#425849;min-width:0}
+.catalog-filters input,.catalog-filters select,.catalog-table-heading select,.ranking-toolbar select{width:100%;min-width:0;font:inherit;font-size:13px;color:#233b2c;background:#fff;border:1px solid #c6d5ca;border-radius:6px;padding:10px;min-height:39px}
+.catalog-filters input:focus-visible,.catalog-filters select:focus-visible,.catalog-table-heading select:focus-visible,.ranking-toolbar select:focus-visible,.catalog-table-scroll:focus-visible,summary:focus-visible,.catalog-detail:focus-visible{outline:3px solid #2d8669;outline-offset:2px}
+.catalog-table-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 9px}
+.catalog-table-heading p{font-size:13px;color:#405b4b;font-weight:650;margin:0}
+.catalog-table-heading label{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.catalog-table-heading select{width:auto;padding:7px}
+.catalog-table-scroll{overflow-x:auto;max-width:100%;border:1px solid #dce5df;border-radius:6px}
+.catalog-table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;table-layout:auto;min-width:470px}
+.catalog-table th{padding:10px 10px;background:#f0f5f0;color:#3d584a;font-size:12px;font-weight:680;white-space:nowrap}
+.catalog-table td{padding:10px;border-top:1px solid #e5ebe6;vertical-align:top;overflow-wrap:anywhere;color:#344b3c}
+.catalog-table tbody tr:nth-child(even){background:#fafcfb}
+.catalog-table tbody tr:hover{background:#f0f7f1}
+.catalog-table tbody tr.selected{background:#e5f2e7}
+.catalog-name{font-size:14px;color:#1f4734;font-weight:650;display:block}
+.catalog-author{display:block;color:#66786b;font-size:11px;line-height:1.3;margin-top:3px}
+.catalog-table .catalog-view{font-weight:650;font-size:12px;border:0;color:#245f4b;text-decoration:underline;background:transparent;padding:0;min-height:23px}
+.catalog-hybrid{display:inline-block;font-size:10px;color:#805820;background:#fff3d8;border-radius:4px;padding:2px 5px;margin-top:3px}
+.catalog-pagination{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:11px;font-size:12px;color:#526a59}
+.catalog-pagination .secondary-button{margin:0}
+.catalog-empty{text-align:center;padding:34px 10px;color:#53685a}
+.catalog-empty p{margin:5px 0 0;font-size:13px}
+.catalog-detail-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.catalog-detail-header .section-label{margin:0 0 5px}
+.catalog-detail-header h3{font-size:22px;font-style:italic;margin:0;overflow-wrap:anywhere}
+.catalog-detail-header p:not(.section-label){font-size:12px;color:#53685a;margin:4px 0 0}
+.catalog-detail-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:14px 0}
+.catalog-detail-fields div{min-width:0}
+.catalog-detail-fields dt{color:#5b6e60;font-size:11px;margin-bottom:3px}
+.catalog-detail-fields dd{margin:0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.catalog-detail details{border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:#53685a}
+.catalog-detail details p{overflow-wrap:anywhere;line-height:1.5}
+.catalog-detail>p{font-size:12px;margin:10px 0 0}
+.catalog-richness summary,.catalog-detail summary{cursor:pointer;font-weight:650;color:var(--green)}
+.ranking-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
+.ranking-toolbar p{font-size:12px;color:#53685a;margin:0}
+.ranking-toolbar label{display:flex;align-items:center;white-space:nowrap}
+.ranking-toolbar select{width:auto;padding:6px}
+.catalog-ranking{display:grid;gap:8px;margin:11px 0}
+.catalog-ranking-row{display:grid;grid-template-columns:minmax(105px,34%) minmax(0,1fr) 36px;gap:8px;align-items:center;font-size:12px}
+.catalog-ranking-label{overflow-wrap:anywhere}
+.catalog-bar-track{height:10px;background:#e8efe9;border-radius:3px;overflow:hidden}
+.catalog-bar-fill{height:100%;background:#397a56;border-radius:3px}
+.catalog-ranking-value{text-align:right;font-variant-numeric:tabular-nums}
+.catalog-credit{font-size:11px;color:#627266;line-height:1.5;margin:7px 0}
+#catalog-open{width:100%;white-space:normal;margin:0}
+@media(max-width:1050px){.catalog-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-filters>button{grid-column:1/-1;justify-self:start}.catalog-stats article{padding:12px 9px}.catalog-stats strong{font-size:27px}}
+@media(max-width:800px){.catalog-card{padding:13px}.catalog-stats{gap:8px}.catalog-table-heading{flex-wrap:wrap}.catalog-filters{gap:8px}}
+@media(max-width:560px){.sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.nav-button{justify-content:flex-start;padding:9px 10px;font-size:12px}.catalog-heading{display:flex;align-items:flex-start}.catalog-heading h2{font-size:19px}.catalog-heading p{font-size:12px}.primary-button{white-space:normal;font-size:12px;padding:8px;flex-shrink:0}.catalog-note,.catalog-message{padding:11px 12px;font-size:12px}.catalog-stats article{padding:10px 8px}.catalog-stats span{font-size:11px}.catalog-stats strong{font-size:24px}.catalog-stats small{font-size:10px}.catalog-filters>button{margin-top:0}.catalog-table-heading label{font-size:11px}.catalog-pagination button{padding:8px 9px}.catalog-detail-fields{grid-template-columns:1fr}.catalog-detail-header{flex-wrap:wrap}.catalog-detail-header .secondary-button{margin:0}.catalog-ranking-row{grid-template-columns:minmax(90px,40%) minmax(0,1fr) 32px}.ranking-toolbar{flex-wrap:wrap}}
+/* En móvil el género ya está en el nombre científico; se prioriza el acceso a la ficha. */
+@media(max-width:560px){
+  .catalog-table{min-width:0;table-layout:fixed}
+  .catalog-table th,.catalog-table td{padding:8px 6px;font-size:11px}
+  .catalog-table th{white-space:normal}
+  .catalog-table th:nth-child(1){width:49%}
+  .catalog-table th:nth-child(2){width:32%}
+  .catalog-table th:nth-child(3),.catalog-table td:nth-child(3){display:none}
+  .catalog-table th:nth-child(4){width:19%}
+  .catalog-table .catalog-name{font-size:12px}
+  .catalog-table .catalog-author{font-size:10px}
+  .catalog-table .catalog-view{white-space:normal;line-height:1.25;font-size:11px}
+}

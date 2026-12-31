@@ -1,0 +1,70 @@
+{
+  "etapa": "2A.1",
+  "version_datos": "0.1.0",
+  "fecha_recuperacion": "2026-12-31",
+  "fuentes": [
+    {
+      "id": "tellez2020",
+      "doi_articulo": "10.7717/peerj.9898",
+      "doi_anexo": "10.7717/peerj.9898/supp-3",
+      "archivo": "peerj-08-9898-s003.docx",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7505059/",
+      "sha256": "3ceea6475c04a21c3a5873ce353cb1cb2faf53155e578fcd0249cb470698f55f",
+      "licencia_articulo": "CC BY 4.0"
+    },
+    {
+      "id": "floresortiz2025",
+      "doi_articulo": "10.1007/s10457-025-01155-2",
+      "archivo": "10457_2025_1155_MOESM2_ESM.pdf",
+      "url": "https://link.springer.com/article/10.1007/s10457-025-01155-2",
+      "sha256": "0baff6e795c0585fc9b1e73029a8e42a02140458a00cad70ec81e93424933fdf",
+      "licencia_articulo": "CC BY 4.0"
+    }
+  ],
+  "tellez2020": {
+    "filas_tabla": 3754,
+    "filas_vacias": 127,
+    "entradas_nacionales": 2885,
+    "familias_nacionales": 128,
+    "generos_nacionales": 612,
+    "entradas_veracruz": 1375,
+    "binomios": 1374,
+    "hibridos_nominales": 1,
+    "familias_veracruz": 119,
+    "generos_veracruz": 482,
+    "pares_familia_genero": 483,
+    "generos_en_multiples_familias": {
+      "Mayna": [
+        "Achariaceae",
+        "Salicaceae"
+      ]
+    },
+    "duplicados_nombre_cientifico": 0,
+    "filas_codigos_repetidos": 2,
+    "filas_puntuacion_irregular": 1,
+    "endemicidad_mexico_indicada": 363,
+    "solo_codigo_VER_en_fuente": 43
+  },
+  "floresortiz2025": {
+    "familias": 118,
+    "especies": 1347,
+    "generos": 478,
+    "lista_nominal_completa_en_tabla_S1": false
+  },
+  "comparacion": {
+    "familias_con_diferencias": 30,
+    "familias_con_totales_iguales": 89,
+    "diferencia_entradas": 28,
+    "diferencia_generos_unicos_frente_suma_2025": 4,
+    "diferencia_pares_familia_genero": 5,
+    "solo_2020": [
+      "Zamiaceae"
+    ]
+  },
+  "limitaciones": [
+    "Sin conciliación taxonómica actual",
+    "Sin verificación independiente de natividad estatal",
+    "Sin consulta de GBIF/Naturalista",
+    "Tabla S1 2025 agregada por familia, no catálogo nominal"
+  ]
+}

@@ -1,5 +1,5 @@
-# DendroAtlas Veracruz — Etapa 1B
-Nombre provisional. Versión 0.2.1. Aplicación web estática de exploración arbórea.
+# DendroAtlas Veracruz — Etapa 2A.2
+Nombre provisional. Versión 0.3.0. Aplicación web estática de exploración arbórea.
 
 ## Probar localmente
 Requiere Python 3 para servir archivos HTTP (no abrir index.html con file://).
@@ -15,11 +15,11 @@ Abrir http://localhost:8000. No se requiere instalación npm; el mapa base requi
 3. Esperar la publicación y abrir la URL que GitHub indique. Las rutas de los archivos son relativas.
 4. La acción de CI `.github/workflows/audit.yml` ejecuta las pruebas unitarias, la validación HTTP estática y las pruebas automatizadas de navegador.
 
-La actualización 1B no se ha publicado durante su preparación. La versión 1A sí fue publicada y el usuario confirmó la carga del mapa base. No se incluyen credenciales ni datos personales. Revisar el proveedor cartográfico y sus condiciones antes de un despliegue de uso intensivo.
+La versión 0.3.0 no se ha publicado durante su preparación. Conserva la versión 0.2.1 de cartografía previamente aprobada. Para actualizar, reemplazar los archivos de la raíz de main por los de esta carpeta (incluyendo los directorios y archivos ocultos); conservar la rama y la configuración de Pages. Los archivos de versiones antiguas con nombres específicos pueden permanecer sin ser utilizados. No se incluyen credenciales ni datos personales. Revisar el proveedor cartográfico y sus condiciones antes de un despliegue de uso intensivo.
 
 ## Datos
 La cifra de 1,347 especies proviene de Flores-Ortiz et al. (2025), DOI https://doi.org/10.1007/s10457-025-01155-2.
-No existe aún una base de datos de especies o de presencias integrada.
+Catálogo bibliográfico integrado: 1,375 entradas nominales (1,374 binomios y 1 híbrido nominal), 119 familias y 482 géneros únicos de Téllez et al. (2020), apéndice S1, DOI https://doi.org/10.7717/peerj.9898/supp-3. La cifra de 2025 es independiente y no se fuerza la coincidencia. El JSON local conserva los registros auditados de la etapa 2A.1 y posee un archivo de metadatos con SHA-256. Clasificación y natividad estatal aún pendientes de validación independiente; sin registros georreferenciados integrados. Los datos se atribuyen a los autores (CC BY 4.0); se realizó extracción y normalización de formato. Consultar docs/AUDITORIA-2A-1.md y docs/AUDITORIA-2A-2.md.
 El mapa utiliza OpenStreetMap bajo su política: https://operations.osmfoundation.org/policies/tiles/ . Solo solicita teselas del área visible, conserva las cabeceras y caché propias del navegador, y muestra atribución. No hay descarga masiva.
 La capa del área geoestadística de Veracruz utiliza el límite derivado de la disolución de 212 municipios de la misma edición del Marco Geoestadístico de INEGI, diciembre de 2025 (GeoSOCIAL). No es una descarga directa del AGEE; conserva toda la resolución del producto de origen. El botón de centrar ajusta la extensión del estado, y el control lateral activa o desactiva su representación. La aplicación verifica la huella SHA-256 del GeoJSON local antes de mostrarlo. No necesita conexión a INEGI en tiempo de ejecución. La cartografía de referencia OpenStreetMap sí requiere Internet. Ver docs/AUDITORIA-1B.md y data/geo/veracruz.metadata.json.
 
@@ -33,4 +33,6 @@ Ejecutar `python scripts/build-release.py` para producir los archivos JS y CSS n
 - Etapa 1A: infraestructura y mapa de referencia. Ver docs/AUDITORIA-1A.md.
 - Etapa 1B: límite geoestadístico de Veracruz derivado de INEGI, validación y control de capa. Ver docs/AUDITORIA-1B.md.
 - Corrección 1B.1: distribución de archivos con nombre de versión, diagnóstico de inicialización y prueba integral con DOM simulado. Ver docs/AUDITORIA-1B-1.md.
-- Etapa 2A (no iniciada): recuperación y auditoría del inventario de árboles nativos.
+- Etapa 2A.1: recuperación y auditoría del inventario bibliográfico. Ver docs/AUDITORIA-2A-1.md.
+- Etapa 2A.2 (v0.3.0): módulo de catálogo, filtros, estadísticas, fichas y CSV; ver docs/AUDITORIA-2A-2.md.
+- Etapa 2B y posteriores: no iniciadas. Validación taxonómica, natividad estatal y consulta de presencias por separado.

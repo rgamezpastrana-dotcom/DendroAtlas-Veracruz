@@ -1,6 +1,7 @@
 import {SOURCES} from "./config.js";
 import {TileMap} from "./map.js";
 import {BoundaryLayer} from "./boundary.js";
+import {CatalogPanel} from "./catalog.js";
 const map=new TileMap(document.getElementById("map"));
 const buttons=[...document.querySelectorAll(".nav-button")];
 const panels=[...document.querySelectorAll(".panel")];
@@ -14,6 +15,7 @@ function showPanel(name){
   map.setActive(name==="map");
 }
 buttons.forEach(button=>button.addEventListener("click",()=>showPanel(button.dataset.panel)));
+document.getElementById("catalog-open").addEventListener("click",()=>showPanel("catalog"));
 for(const source of SOURCES){
   const card=document.createElement("article");card.className="source-card";
   const h=document.createElement("h3");h.textContent=source.title;
@@ -25,4 +27,5 @@ for(const source of SOURCES){
 }
 const boundary=new BoundaryLayer(map);
 showPanel("map");
-await boundary.load();
+const catalog=new CatalogPanel();
+await Promise.all([boundary.load(),catalog.load()]);
