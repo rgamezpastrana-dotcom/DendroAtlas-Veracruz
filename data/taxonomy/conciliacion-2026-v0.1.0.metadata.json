@@ -1,0 +1,25 @@
+{
+  "version_datos": "0.1.0",
+  "archivo": "conciliacion-2026-v0.1.0.json",
+  "sha256": "dff93037d36378415b2b0fdde3e196c125bdf53c34ef654865d4b4055fce3030",
+  "sha256_csv_2b2b": "5d37b5cdaebf380da4672db755773cc285c4234ec0e2d2bf2a42cfb60580040b",
+  "conteos": {
+    "consenso_triple": 1155,
+    "revision_gbif_origen": 102,
+    "candidato_gbif_kew": 27,
+    "revision_discrepancia_gbif": 42,
+    "revision_sin_consenso": 24,
+    "revision_discrepancia_referencias": 10,
+    "candidato_gbif_wfo": 7,
+    "revision_rango_hibrido": 4,
+    "revision_destino_gbif": 4
+  },
+  "entradas": 1375,
+  "claves_candidatas_distintas": 1154,
+  "wfo": "2026-12",
+  "kew": "16 (2026-06-04)",
+  "gbif_export_consultas": 1425,
+  "gbif_api_verificaciones": 0,
+  "presencias_consultadas": 0,
+  "namespace": "COL XR probable; checklist y versión no explícitos en exportación"
+}

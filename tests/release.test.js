@@ -7,6 +7,8 @@ const bytes=readFileSync(new URL("data/geo/veracruz.geojson",root));
 const metaBytes=readFileSync(new URL("data/geo/veracruz.metadata.json",root));
 const catalogBytes=readFileSync(new URL("data/catalog/catalogo-veracruz-2020-v0.1.0.json",root));
 const catalogMeta=readFileSync(new URL("data/catalog/catalogo-veracruz-2020-v0.1.0.metadata.json",root));
+const taxBytes=readFileSync(new URL("data/taxonomy/conciliacion-2026-v0.1.0.json",root));
+const taxMeta=readFileSync(new URL("data/taxonomy/conciliacion-2026-v0.1.0.metadata.json",root));
 test("versión empaquetada: HTML y módulo compilado son coherentes",()=>{
  const html=readFileSync(new URL("index.html",root),"utf8"),pkg=JSON.parse(readFileSync(new URL("package.json",root),"utf8"));
  const version=pkg.version;
@@ -43,10 +45,12 @@ test("arranque real del módulo empaquetado: carga de datos, validación, canvas
    if(path.endsWith("/data/geo/veracruz.metadata.json"))return new Response(metaBytes);
    if(path.endsWith("/data/catalog/catalogo-veracruz-2020-v0.1.0.json"))return new Response(catalogBytes);
    if(path.endsWith("/data/catalog/catalogo-veracruz-2020-v0.1.0.metadata.json"))return new Response(catalogMeta);
+   if(path.endsWith("/data/taxonomy/conciliacion-2026-v0.1.0.json"))return new Response(taxBytes);
+   if(path.endsWith("/data/taxonomy/conciliacion-2026-v0.1.0.metadata.json"))return new Response(taxMeta);
    throw Error("Ruta inesperada: "+path);
  };
  try{
-   await import(new URL("src/dendroatlas-0.3.0.js",root).href);
+   await import(new URL("src/dendroatlas-0.4.0.js",root).href);
    assert.match(elements.get("boundary-status").textContent,/Cargado y verificado/);
    assert.equal(elements.get("boundary-visible").disabled,false);
    assert.equal(elements.get("boundary-legend").hidden,false);
@@ -57,6 +61,6 @@ test("arranque real del módulo empaquetado: carga de datos, validación, canvas
    assert.match(elements.get("map-position").textContent,/Centro:/);
    assert.equal(elements.get("catalog-context-count").textContent,"1,375");
    assert.equal(elements.get("catalog-rows").children.length,25);
-   assert.equal(elements.get("catalog-family-count").textContent,"119");
+   assert.equal(elements.get("catalog-family-count").textContent,"119");assert.equal(elements.get("catalog-consensus-count").textContent,"1,155");
  }finally{globalThis.fetch=oldFetch;}
 });

@@ -82,13 +82,13 @@ try:
         print("PASS: zoom, centrado, desplazamiento por teclado y arrastre")
         desktop.get_by_role("button",name="Fuentes de datos").click()
         expect(desktop.locator("#panel-sources")).to_be_visible()
-        assert desktop.locator(".source-card").count()==8
+        assert desktop.locator(".source-card").count()==9
         expect(desktop.locator("#panel-map")).to_be_hidden()
         desktop.get_by_role("button",name="Auditoría").click()
         expect(desktop.locator("#panel-audit")).to_be_visible()
         desktop.get_by_role("button",name="Mapa",exact=True).click()
         expect(desktop.locator("#panel-map")).to_be_visible()
-        print("PASS: navegación entre mapa, fuentes y auditoría; ocho fuentes documentales")
+        print("PASS: navegación entre mapa, fuentes y auditoría; nueve fuentes documentales")
         expect(desktop.locator("#catalog-context-count")).to_have_text("1,375")
         assert desktop.locator(".data-status strong").all_text_contents()==["1,375","—"]
         desktop.get_by_role("button",name="Explorar catálogo").click()
@@ -96,6 +96,15 @@ try:
         expect(desktop.locator("#catalog-count")).to_have_text("1,375")
         expect(desktop.locator("#catalog-family-count")).to_have_text("119")
         expect(desktop.locator("#catalog-genus-count")).to_have_text("482")
+        expect(desktop.locator("#catalog-consensus-count")).to_have_text("1,155")
+        expect(desktop.locator("#catalog-review-count")).to_have_text("220")
+        expect(desktop.locator("#catalog-key-count")).to_have_text("1,154")
+        desktop.locator("#catalog-state").select_option("review")
+        expect(desktop.locator("#catalog-count")).to_have_text("220")
+        expect(desktop.locator("#catalog-key-count")).to_have_text("0")
+        desktop.locator("#catalog-state").select_option("consenso_triple")
+        expect(desktop.locator("#catalog-count")).to_have_text("1,155")
+        desktop.get_by_role("button",name="Limpiar filtros").click()
         assert desktop.locator("#catalog-rows tr").count()==25
         expect(desktop.locator("#catalog-page")).to_have_text("Página 1 de 55")
         desktop.locator("#catalog-next").click()
@@ -116,6 +125,8 @@ try:
         expect(desktop.locator("#catalog-detail-name")).to_have_text("Quercus germana")
         expect(desktop.locator("#catalog-detail-fields")).to_contain_text("T2020-1772")
         expect(desktop.locator("#catalog-detail-fields")).to_contain_text("No consultadas")
+        expect(desktop.locator("#catalog-tax-detail")).to_contain_text("World Flora Online")
+        expect(desktop.locator("#catalog-tax-detail")).to_contain_text("ninguna clave verificada")
         desktop.get_by_role("button",name="Cerrar ficha").click()
         expect(desktop.locator("#catalog-detail")).to_be_hidden()
         desktop.locator("#catalog-search").fill("taxon_inexistente")
@@ -132,11 +143,12 @@ try:
         with desktop.expect_download() as download_info:
             desktop.get_by_role("button",name="Descargar CSV").click()
         download=download_info.value
-        assert download.suggested_filename=="DendroAtlas_Veracruz_Tellez2020_seleccion.csv"
+        assert download.suggested_filename=="DendroAtlas_Veracruz_conciliacion_2026_seleccion.csv"
         with open(download.path(),encoding="utf-8-sig",newline="") as f:
             exported=list(csv.DictReader(f))
         assert len(exported)==225 and all(row["familia_fuente"]=="Fabaceae" for row in exported)
         assert len({row["id_catalogo"] for row in exported})==225
+        assert all(row["estado_2b2b"] and row["evidencia_presencias_2b2b"]=="no_consultadas" for row in exported)
         desktop.get_by_role("button",name="Limpiar filtros").click()
         desktop.locator(".catalog-richness summary").click()
         expect(desktop.locator("#catalog-ranking .catalog-ranking-label").first).to_have_text("Fabaceae")
@@ -172,6 +184,17 @@ try:
         failed.unroute(dataset_pattern)
         failed.get_by_role("button",name="Reintentar carga").click()
         expect(failed.locator("#catalog-count")).to_have_text("1,375",timeout=15000)
+        # Validación independiente de la capa de conciliación: bloquearla no impide el mapa.
+        taxonomy_pattern="**/data/taxonomy/conciliacion-2026-v0.1.0.json*"
+        failed.route(taxonomy_pattern,lambda route:route.abort())
+        failed.reload()
+        expect(failed.locator("#boundary-status")).to_contain_text("Cargado y verificado",timeout=15000)
+        failed.get_by_role("button",name="Explorar catálogo").click()
+        expect(failed.locator("#catalog-error")).to_be_visible()
+        expect(failed.locator("#catalog-export")).to_be_disabled()
+        failed.unroute(taxonomy_pattern)
+        failed.get_by_role("button",name="Reintentar carga").click()
+        expect(failed.locator("#catalog-consensus-count")).to_have_text("1,155",timeout=15000)
         failed.close()
         print("PASS: error de carga controlado, reintento y mapa independiente")
         mobile = browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)

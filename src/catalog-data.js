@@ -45,13 +45,15 @@ export function normalizeCatalogText(value){
   return String(value??"").normalize("NFD").replace(/\p{Diacritic}/gu,"").toLowerCase().replace(/×/g,"x").trim().replace(/\s+/g," ");
 }
 
-export function filterCatalog(rows,{query="",family="",genus=""}={}){
+export function filterCatalog(rows,{query="",family="",genus="",state=""}={}){
   const words=normalizeCatalogText(query).split(" ").filter(Boolean);
   return rows.filter(r=>{
     if(family&&r.familia_fuente!==family)return false;
     if(genus&&r.genero_fuente!==genus)return false;
+    if(state==="review"&&r.estado_2b2b==="consenso_triple")return false;
+    if(state&&state!=="review"&&r.estado_2b2b!==state)return false;
     if(!words.length)return true;
-    const text=normalizeCatalogText([r.nombre_completo_fuente,r.familia_fuente,r.genero_fuente].join(" "));
+    const text=normalizeCatalogText([r.nombre_completo_fuente,r.familia_fuente,r.genero_fuente,r.id_catalogo,r.wfo_nombre_aceptado,r.kew_original_nombre_aceptado,r.kew_wfo_nombre_aceptado,r.gbif_nombre_destino_reportado,r.clave_colxr_candidata_2b2b].join(" "));
     return words.every(w=>text.includes(w));
   });
 }
@@ -83,5 +85,6 @@ export function catalogCSV(rows){
     if(/^[=+\-@\t\r]/.test(value))value="'"+value;
     return '"'+value.replace(/"/g,'""')+'"';
   };
-  return "\uFEFF"+[CATALOG_DATA.fields.map(cell).join(","),...rows.map(row=>CATALOG_DATA.fields.map(key=>cell(row[key])).join(","))].join("\r\n")+"\r\n";
+  const fields=[...CATALOG_DATA.fields,...Object.keys(rows[0]??{}).filter(k=>!CATALOG_DATA.fields.includes(k))];
+  return "\uFEFF"+[fields.map(cell).join(","),...rows.map(row=>fields.map(key=>cell(row[key])).join(","))].join("\r\n")+"\r\n";
 }

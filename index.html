@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="DendroAtlas Veracruz: plataforma para el estudio de la diversidad arbórea. Etapa 2A.2.">
+  <meta name="description" content="DendroAtlas Veracruz: plataforma para el estudio de la diversidad arbórea. Etapa 2B.3.">
   <title>DendroAtlas Veracruz</title>
-  <link rel="stylesheet" href="./assets/styles-0.3.0.css">
+  <link rel="stylesheet" href="./assets/styles-0.4.0.css">
 </head>
 <body>
   <header class="header">
     <div class="brand-mark" aria-hidden="true">D</div>
     <div><h1>DendroAtlas <span>Veracruz</span></h1><p>Diversidad arbórea</p></div>
-    <span class="version">Etapa 2A.2 · v0.3.0</span>
+    <span class="version">Etapa 2B.3 · v0.4.0</span>
   </header>
   <main class="workspace">
     <aside class="sidebar" aria-label="Navegación">
@@ -25,7 +25,7 @@
       </nav>
       <div class="sidebar-bottom">
         <span class="dot"></span> Catálogo bibliográfico
-        <p>Datos preliminares. Validación taxonómica y registros de presencia pendientes.</p>
+        <p>Conciliación taxonómica integrada. Verificación de claves y presencias pendientes.</p>
       </div>
     </aside>
     <section class="content" aria-label="Área de trabajo">
@@ -55,26 +55,44 @@
           <div><h2>Catálogo de especies</h2><p>Árboles nativos de México con distribución reportada en Veracruz.</p></div>
           <button id="catalog-export" class="primary-button" disabled>Descargar CSV</button>
         </div>
-        <div id="catalog-loading" class="catalog-message" role="status" aria-live="polite">Cargando y verificando catálogo bibliográfico…</div>
+        <div id="catalog-loading" class="catalog-message" role="status" aria-live="polite">Cargando y verificando catálogo y conciliación…</div>
         <div id="catalog-error" class="catalog-message catalog-error" hidden>
           <p id="catalog-error-text" role="alert"></p><button id="catalog-retry" class="secondary-button">Reintentar carga</button>
         </div>
         <div id="catalog-ready" hidden>
           <div class="catalog-note"><strong>Inventario bibliográfico preliminar · Téllez et al. (2020)</strong>
-            <p>No es un inventario definitivo de natividad estatal ni de ocurrencias. Nombres y clasificación según la fuente; validación taxonómica pendiente. <a href="https://doi.org/10.7717/peerj.9898/supp-3" target="_blank" rel="noopener noreferrer">Consultar apéndice ↗</a></p>
+            <p>Las 1,375 entradas y la clasificación de 2020 se conservan. El consenso WFO–Kew–GBIF es nomenclatural, no confirma natividad en Veracruz ni presencia georreferenciada. Las claves GBIF son candidatas sin verificación API. <a href="https://doi.org/10.7717/peerj.9898/supp-3" target="_blank" rel="noopener noreferrer">Consultar apéndice ↗</a></p>
           </div>
           <div class="catalog-stats" aria-label="Estadísticas de la selección">
             <article><span>Entradas nominales</span><strong id="catalog-count">—</strong><small id="catalog-count-note">Selección actual</small></article>
             <article><span>Familias</span><strong id="catalog-family-count">—</strong><small>Clasificación de 2020</small></article>
             <article><span>Géneros</span><strong id="catalog-genus-count">—</strong><small>Nombres únicos</small></article>
           </div>
+          <div class="catalog-stats taxonomy-stats" aria-label="Conciliación de la selección">
+            <article><span>Consenso triple</span><strong id="catalog-consensus-count">—</strong><small>Entradas, no especies únicas</small></article>
+            <article><span>En revisión</span><strong id="catalog-review-count">—</strong><small>Sin destino consolidado</small></article>
+            <article><span>Claves candidatas únicas</span><strong id="catalog-key-count">—</strong><small>Sin verificación API</small></article>
+          </div>
           <div class="catalog-card">
             <div class="catalog-filters">
-              <label class="catalog-search">Buscar nombre científico, familia o género
+              <label class="catalog-search">Buscar nombre original o conciliado, familia, género o ID
                 <input id="catalog-search" type="search" placeholder="Ej. Quercus, Cedrela, Lauraceae" autocomplete="off">
               </label>
-              <label>Familia<select id="catalog-family"><option value="">Todas las familias</option></select></label>
-              <label>Género<select id="catalog-genus"><option value="">Todos los géneros</option></select></label>
+              <label>Familia (2020)<select id="catalog-family"><option value="">Todas las familias</option></select></label>
+              <label>Género (2020)<select id="catalog-genus"><option value="">Todos los géneros</option></select></label>
+              <label>Estado taxonómico<select id="catalog-state">
+                <option value="">Todos los estados</option>
+                <option value="consenso_triple">Consenso triple</option>
+                <option value="review">En revisión (todos)</option>
+                <option value="revision_gbif_origen">Revisión: origen GBIF</option>
+                <option value="revision_discrepancia_gbif">Revisión: discrepancia GBIF</option>
+                <option value="candidato_gbif_kew">Revisión: GBIF–Kew</option>
+                <option value="revision_sin_consenso">Revisión: sin consenso</option>
+                <option value="revision_discrepancia_referencias">Revisión: WFO–Kew</option>
+                <option value="candidato_gbif_wfo">Revisión: GBIF–WFO</option>
+                <option value="revision_rango_hibrido">Revisión: rango o híbrido</option>
+                <option value="revision_destino_gbif">Revisión: destino GBIF</option>
+              </select></label>
               <button id="catalog-clear" class="secondary-button">Limpiar filtros</button>
             </div>
             <div class="catalog-table-heading">
@@ -84,7 +102,7 @@
             <div id="catalog-empty" class="catalog-empty" hidden><strong>No se encontraron entradas</strong><p>Prueba otro nombre o limpia los filtros.</p></div>
             <div class="catalog-table-scroll" tabindex="0" role="region" aria-label="Tabla del catálogo" id="catalog-table-scroll">
               <table class="catalog-table">
-                <thead><tr><th scope="col">Nombre científico (fuente)</th><th scope="col">Familia</th><th scope="col">Género</th><th scope="col">Ficha</th></tr></thead>
+                <thead><tr><th scope="col">Nombre científico (fuente)</th><th scope="col">Conciliación / destino</th><th scope="col">Familia (2020)</th><th scope="col">Ficha</th></tr></thead>
                 <tbody id="catalog-rows"></tbody>
               </table>
             </div>
@@ -95,18 +113,19 @@
             </div>
           </div>
           <section id="catalog-detail" class="catalog-card catalog-detail" aria-labelledby="catalog-detail-name" tabindex="-1" hidden>
-            <div class="catalog-detail-header"><div><p class="section-label">Ficha bibliográfica</p><h3 id="catalog-detail-name"></h3><p id="catalog-detail-author"></p></div><button id="catalog-detail-close" class="secondary-button">Cerrar ficha</button></div>
+            <div class="catalog-detail-header"><div><p class="section-label">Ficha bibliográfica y taxonómica</p><h3 id="catalog-detail-name"></h3><p id="catalog-detail-author"></p></div><button id="catalog-detail-close" class="secondary-button">Cerrar ficha</button></div>
             <dl id="catalog-detail-fields" class="catalog-detail-fields"></dl>
+            <section id="catalog-tax-detail" class="taxonomy-detail" aria-label="Contraste de las fuentes taxonómicas"></section>
             <details><summary>Texto de la entrada original (2020)</summary><p id="catalog-detail-source-text"></p></details>
             <p><a href="https://doi.org/10.7717/peerj.9898/supp-3" target="_blank" rel="noopener noreferrer">Consultar fuente original ↗</a></p>
           </section>
           <details class="catalog-card catalog-richness">
-            <summary>Riqueza taxonómica de la selección</summary>
-            <div class="ranking-toolbar"><p>Recuento de entradas nominales por grupo.</p><label>Agrupar por<select id="catalog-group"><option value="familia_fuente">Familia</option><option value="genero_fuente">Género</option></select></label></div>
+            <summary>Riqueza nominal de la selección (clasificación de 2020)</summary>
+            <div class="ranking-toolbar"><p>Recuento de entradas nominales por grupo original, no de especies aceptadas únicas.</p><label>Agrupar por<select id="catalog-group"><option value="familia_fuente">Familia</option><option value="genero_fuente">Género</option></select></label></div>
             <div id="catalog-ranking" class="catalog-ranking" aria-label="Recuento de entradas por grupo"></div>
             <button id="catalog-ranking-more" class="secondary-button" hidden>Ver todos los grupos</button>
           </details>
-          <p class="catalog-credit">Datos: Téllez et al. (2020), PeerJ 8:e9898, apéndice S1 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Extracción y normalización de formato, etapa 2A.1. <a href="./docs/AUDITORIA-2A-1.md" target="_blank" rel="noopener">Método y trazabilidad ↗</a></p>
+          <p class="catalog-credit">Datos: Téllez et al. (2020), PeerJ 8:e9898, apéndice S1 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Extracción y normalización de formato, etapa 2A.1. <a href="./docs/AUDITORIA-2A-1.md" target="_blank" rel="noopener">Método y trazabilidad ↗</a> · <a href="./docs/AUDITORIA-2B-3.md" target="_blank" rel="noopener">Conciliación y atribuciones ↗</a></p>
         </div>
       </section>
       <section id="panel-sources" class="panel" hidden>
@@ -114,26 +133,26 @@
         <div class="source-grid" id="source-grid"></div>
       </section>
       <section id="panel-audit" class="panel" hidden>
-        <div class="panel-heading"><div><h2>Auditoría de etapa 2A.2</h2><p>Catálogo bibliográfico y controles de calidad.</p></div></div>
+        <div class="panel-heading"><div><h2>Auditoría de etapa 2B.3</h2><p>Conciliación taxonómica y controles de calidad.</p></div></div>
         <div class="audit-card">
           <h3>Base científica</h3>
           <ul><li>Téllez et al. (2020): 1,375 entradas nominales con código VER, 119 familias y 482 géneros únicos; incluye un híbrido nominal.</li><li>Flores-Ortiz et al. (2025): 1,347 especies en la referencia publicada, sin lista nominal completa en la tabla S1; 30 familias con discrepancias entre fuentes.</li><li>Datos con identificadores, fila de origen y referencia DOI; los nombres se conservan como en el catálogo de 2020.</li><li>La aplicación verifica el archivo del catálogo y calcula sus recuentos antes de mostrar los datos.</li></ul>
           <p><a href="./docs/AUDITORIA-2A-1.md" target="_blank" rel="noopener">Auditoría de recuperación 2A.1</a> · <a href="./data/catalog/comparacion-familias-2020-2025.csv" download>Comparación por familia (CSV)</a></p>
         </div>
         <div class="audit-card">
-          <h3>Alcance de la versión 0.3.0</h3>
-          <ul><li>Catálogo con búsqueda, filtros combinables por familia y género, paginación, ficha bibliográfica y riqueza taxonómica.</li><li>Exportación CSV de la selección completa (no solo de la página visible).</li><li>Mapa y límite geoestadístico de las etapas 1A, 1B y 1B.1 conservados.</li><li>Sin conciliación taxonómica actual, sin validación independiente de natividad estatal ni descarga de registros de GBIF, Naturalista o SNIB.</li></ul>
+          <h3>Alcance de la versión 0.4.0</h3>
+          <ul><li>Catálogo con búsqueda, filtros combinables por familia y género, paginación, ficha bibliográfica y riqueza taxonómica.</li><li>Exportación CSV de la selección completa (no solo de la página visible).</li><li>Mapa y límite geoestadístico de las etapas 1A, 1B y 1B.1 conservados.</li><li>1,155 entradas en consenso triple y 220 en revisión. 1,154 claves distintas candidatas; 17 discrepancias de familia dentro del consenso.</li><li>Sin verificación API de claves, sin validación independiente de natividad estatal ni descarga de registros de GBIF, Naturalista o SNIB.</li></ul>
         </div>
         <div class="audit-card">
           <h3>Puerta de control</h3><p>La etapa siguiente requiere la aprobación del responsable del proyecto.</p>
-          <p><a href="./docs/AUDITORIA-2A-2.md" target="_blank" rel="noopener">Resultados y protocolo de aceptación</a> · <a href="./docs/AUDITORIA-1B-1.md" target="_blank" rel="noopener">Versión cartográfica anterior</a></p>
+          <p><a href="./docs/AUDITORIA-2B-3.md" target="_blank" rel="noopener">Resultados y protocolo de aceptación</a> · <a href="./docs/AUDITORIA-2B-2B.md" target="_blank" rel="noopener">Conciliación integrada 2B.2b</a> · <a href="./docs/AUDITORIA-1B-1.md" target="_blank" rel="noopener">Versión cartográfica anterior</a></p>
         </div>
       </section>
     </section>
     <aside class="context" aria-label="Estado de los datos">
       <h2>Área de estudio</h2>
       <div class="region"><span class="region-symbol" aria-hidden="true">⌖</span><div><strong>Veracruz</strong><small>México</small></div></div>
-      <div class="boundary-control"><label><input id="boundary-visible" type="checkbox" checked disabled> Límite geoestadístico</label><p id="boundary-status" role="status" aria-live="polite">Inicializando versión 0.3.0…</p><a href="https://www.inegi.org.mx/servicios/catalogoUnico.html" target="_blank" rel="noopener noreferrer">Fuente: INEGI (diciembre 2025)</a><p>Derivado de la topología municipal de GeoSOCIAL.</p></div>
+      <div class="boundary-control"><label><input id="boundary-visible" type="checkbox" checked disabled> Límite geoestadístico</label><p id="boundary-status" role="status" aria-live="polite">Inicializando versión 0.4.0…</p><a href="https://www.inegi.org.mx/servicios/catalogoUnico.html" target="_blank" rel="noopener noreferrer">Fuente: INEGI (diciembre 2025)</a><p>Derivado de la topología municipal de GeoSOCIAL.</p></div>
       <hr>
       <h3>Catálogo y presencias</h3>
       <div class="data-status"><span>Entradas bibliográficas integradas</span><strong id="catalog-context-count">—</strong><small id="catalog-context-status">Verificando catálogo</small></div><button id="catalog-open" class="secondary-button">Explorar catálogo</button>
@@ -145,14 +164,14 @@
       <p class="note">* Cifra publicada, no conteo calculado por la aplicación.</p>
     </aside>
   </main>
-  <footer class="app-footer"><span>Nombre provisional · DendroAtlas Veracruz</span><span>Etapa 2A.2 — pendiente de aprobación</span></footer>
+  <footer class="app-footer"><span>Nombre provisional · DendroAtlas Veracruz</span><span>Etapa 2B.3 — pendiente de aprobación</span></footer>
   <script type="module">
     const status = document.getElementById("boundary-status");
-    import("./src/dendroatlas-0.3.0.js").catch(error => {
-      status.textContent = "Error al iniciar la versión 0.3.0: " + (error?.message || "módulo no disponible");
+    import("./src/dendroatlas-0.4.0.js").catch(error => {
+      status.textContent = "Error al iniciar la versión 0.4.0: " + (error?.message || "módulo no disponible");
       document.getElementById("catalog-context-status").textContent = "No se pudo iniciar el catálogo";
       document.getElementById("catalog-loading").textContent = "Error de inicio. Recarga la página y verifica la versión publicada.";
-      console.error("DendroAtlas 0.3.0:", error);
+      console.error("DendroAtlas 0.4.0:", error);
     });
   </script>
 </body>
