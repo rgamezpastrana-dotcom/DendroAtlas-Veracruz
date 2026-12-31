@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="DendroAtlas Veracruz: plataforma para el estudio de la diversidad arbórea. Etapa 1A.">
+  <title>DendroAtlas Veracruz</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand-mark" aria-hidden="true">D</div>
+    <div><h1>DendroAtlas <span>Veracruz</span></h1><p>Diversidad arbórea</p></div>
+    <span class="version">Etapa 1A · v0.1.0</span>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar" aria-label="Navegación">
+      <p class="section-label">Exploración</p>
+      <nav aria-label="Módulos disponibles">
+        <button class="nav-button active" data-panel="map" aria-current="page"><span class="nav-symbol" aria-hidden="true">⌖</span> Mapa</button>
+        <button class="nav-button" data-panel="sources"><span class="nav-symbol" aria-hidden="true">▤</span> Fuentes de datos</button>
+        <button class="nav-button" data-panel="audit"><span class="nav-symbol" aria-hidden="true">✓</span> Auditoría</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="dot"></span> Etapa de infraestructura
+        <p>Sin catálogo integrado ni registros de presencia.</p>
+      </div>
+    </aside>
+    <section class="content" aria-label="Área de trabajo">
+      <section id="panel-map" class="panel">
+        <div class="panel-heading">
+          <div><h2>Exploración geográfica</h2><p>Mapa de referencia centrado en Veracruz.</p></div>
+          <button id="center-map" class="secondary-button">Centrar en Veracruz</button>
+        </div>
+        <div class="map-frame">
+          <div id="map" class="map" tabindex="0" role="region" aria-label="Mapa interactivo. Flechas para desplazar y teclas más o menos para ampliar o reducir.">
+            <div id="tiles" class="tiles" aria-hidden="true"></div>
+            <div id="map-controls" class="map-controls" aria-label="Controles del mapa">
+              <button id="zoom-in" aria-label="Acercar mapa" title="Acercar">+</button>
+              <button id="zoom-out" aria-label="Alejar mapa" title="Alejar">−</button>
+            </div>
+            <div class="map-status" id="map-status" role="status" aria-live="polite">Cargando mapa base…</div>
+            <button id="retry-map" class="retry-map" hidden>Reintentar mapa</button>
+            <div id="map-attribution" class="attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
+          </div>
+          <div class="map-footer"><span id="map-position" aria-live="polite">Centro: —</span><span id="map-zoom">Zoom: —</span><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Reportar error cartográfico</a></div>
+        </div>
+      </section>
+      <section id="panel-sources" class="panel" hidden>
+        <div class="panel-heading"><div><h2>Fuentes de datos</h2><p>Referencias identificadas para las próximas etapas.</p></div></div>
+        <div class="source-grid" id="source-grid"></div>
+      </section>
+      <section id="panel-audit" class="panel" hidden>
+        <div class="panel-heading"><div><h2>Auditoría de etapa 1A</h2><p>Alcance y criterios de aceptación.</p></div></div>
+        <div class="audit-card">
+          <h3>Implementación de esta etapa</h3>
+          <ul><li>Interfaz adaptable a distintos tamaños de pantalla.</li><li>Navegación entre mapa, fuentes y auditoría.</li><li>Mapa base con desplazamiento, zoom y recentrado.</li><li>Rutas relativas preparadas para GitHub Pages.</li><li>Mensajes explícitos ante falta de conexión cartográfica.</li></ul>
+        </div>
+        <div class="audit-card">
+          <h3>Fuera de alcance</h3>
+          <ul><li>Límites administrativos oficiales de Veracruz.</li><li>Importación y normalización de especies.</li><li>Descarga, depuración y visualización de registros.</li><li>Estadísticos, clima, topografía y exportación.</li><li>Publicación efectiva en GitHub Pages.</li></ul>
+        </div>
+        <div class="audit-card">
+          <h3>Puerta de control</h3><p>La etapa siguiente requiere la aprobación del responsable del proyecto.</p>
+          <p><a href="./docs/AUDITORIA-1A.md" target="_blank" rel="noopener">Consultar protocolo y resultados de auditoría</a></p>
+        </div>
+      </section>
+    </section>
+    <aside class="context" aria-label="Estado de los datos">
+      <h2>Área de estudio</h2>
+      <div class="region"><span class="region-symbol" aria-hidden="true">⌖</span><div><strong>Veracruz</strong><small>México</small></div></div>
+      <hr>
+      <h3>Catálogo y presencias</h3>
+      <div class="data-status"><span>Especies integradas</span><strong>—</strong><small>Pendiente de validación</small></div>
+      <div class="data-status"><span>Registros de presencia</span><strong>—</strong><small>No descargados</small></div>
+      <hr>
+      <h3>Referencia bibliográfica</h3>
+      <div class="reference-number">1,347</div><p>Especies arbóreas nativas reportadas por Flores-Ortiz et al. (2025).<sup>*</sup></p>
+      <a class="source-link" href="https://doi.org/10.1007/s10457-025-01155-2" target="_blank" rel="noopener noreferrer">Consultar publicación ↗</a>
+      <p class="note">* Cifra publicada, no conteo calculado por la aplicación.</p>
+    </aside>
+  </main>
+  <footer class="app-footer"><span>Nombre provisional · DendroAtlas Veracruz</span><span>Etapa 1A — pendiente de aprobación</span></footer>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

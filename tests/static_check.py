@@ -1,0 +1,35 @@
+from pathlib import Path
+from html.parser import HTMLParser
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
+from urllib.request import urlopen
+import functools, re
+base=Path(__file__).resolve().parents[1]
+class Parser(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.ids=[]; self.urls=[]
+    def handle_starttag(self,tag,attrs):
+        attrs=dict(attrs)
+        if "id" in attrs:self.ids.append(attrs["id"])
+        for key in ("href","src"):
+            if key in attrs and attrs[key].startswith("./"):self.urls.append(attrs[key])
+p=Parser();p.feed((base/"index.html").read_text())
+assert len(p.ids)==len(set(p.ids)), "IDs duplicados"
+for string in re.findall(r'getElementById\("([^"]+)"\)',"\n".join(f.read_text() for f in (base/"src").glob("*.js"))):
+    assert string in p.ids, f"ID inexistente {string}"
+assert len(p.urls)>=3
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self,*args):pass
+server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,directory=str(base.parent)))
+Thread(target=server.serve_forever,daemon=True).start()
+url=f"http://127.0.0.1:{server.server_port}/{base.name}/"
+try:
+    for path in ["index.html","assets/styles.css","src/app.js","src/config.js","src/map.js","src/geo.js","docs/AUDITORIA-1A.md"]:
+        with urlopen(url+path) as r:
+            assert r.status==200 and len(r.read())>0,path
+finally:
+    server.shutdown()
+for file in p.urls:
+    assert (base/file).is_file(),file
+assert (base/".nojekyll").is_file()
+print("PASS: IDs únicos y referencias DOM válidas; archivos accesibles bajo una ruta de proyecto; enlaces locales y .nojekyll presentes.")
