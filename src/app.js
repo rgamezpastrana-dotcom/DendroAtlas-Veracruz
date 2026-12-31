@@ -25,4 +25,4 @@ for(const source of SOURCES){
 }
 const boundary=new BoundaryLayer(map);
 showPanel("map");
-boundary.load();
+await boundary.load();

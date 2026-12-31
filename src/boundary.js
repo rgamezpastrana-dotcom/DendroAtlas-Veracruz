@@ -16,8 +16,8 @@ export class BoundaryLayer {
     this.status.textContent="Cargando límite geoestadístico…";
     try{
       if(!this.context)throw new Error("No está disponible el renderizador cartográfico.");
-      const href=new URL("../data/geo/veracruz.geojson?v=0.2.0",import.meta.url);
-      const metaUrl=new URL("../data/geo/veracruz.metadata.json?v=0.2.0",import.meta.url);
+      const href=new URL("../data/geo/veracruz.geojson?v=0.2.1",import.meta.url);
+      const metaUrl=new URL("../data/geo/veracruz.metadata.json?v=0.2.1",import.meta.url);
       const [response,metaResponse]=await Promise.all([fetch(href),fetch(metaUrl)]);
       if(!response.ok||!metaResponse.ok)throw new Error("No se encontró el archivo geográfico o su metadato.");
       const bytes=await response.arrayBuffer(),meta=await metaResponse.json();

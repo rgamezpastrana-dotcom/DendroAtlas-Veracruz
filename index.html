@@ -6,13 +6,13 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="DendroAtlas Veracruz: plataforma para el estudio de la diversidad arbórea. Etapa 1B.">
   <title>DendroAtlas Veracruz</title>
-  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/styles-0.2.1.css">
 </head>
 <body>
   <header class="header">
     <div class="brand-mark" aria-hidden="true">D</div>
     <div><h1>DendroAtlas <span>Veracruz</span></h1><p>Diversidad arbórea</p></div>
-    <span class="version">Etapa 1B · v0.2.0</span>
+    <span class="version">Etapa 1B · v0.2.1</span>
   </header>
   <main class="workspace">
     <aside class="sidebar" aria-label="Navegación">
@@ -65,14 +65,14 @@
         </div>
         <div class="audit-card">
           <h3>Puerta de control</h3><p>La etapa siguiente requiere la aprobación del responsable del proyecto.</p>
-          <p><a href="./docs/AUDITORIA-1B.md" target="_blank" rel="noopener">Consultar protocolo y resultados de auditoría</a></p>
+          <p><a href="./docs/AUDITORIA-1B-1.md" target="_blank" rel="noopener">Consultar protocolo y resultados de auditoría</a></p>
         </div>
       </section>
     </section>
     <aside class="context" aria-label="Estado de los datos">
       <h2>Área de estudio</h2>
       <div class="region"><span class="region-symbol" aria-hidden="true">⌖</span><div><strong>Veracruz</strong><small>México</small></div></div>
-      <div class="boundary-control"><label><input id="boundary-visible" type="checkbox" checked disabled> Límite geoestadístico</label><p id="boundary-status" role="status" aria-live="polite">Pendiente de carga</p><a href="https://www.inegi.org.mx/servicios/catalogoUnico.html" target="_blank" rel="noopener noreferrer">Fuente: INEGI (diciembre 2025)</a><p>Derivado de la topología municipal de GeoSOCIAL.</p></div>
+      <div class="boundary-control"><label><input id="boundary-visible" type="checkbox" checked disabled> Límite geoestadístico</label><p id="boundary-status" role="status" aria-live="polite">Inicializando versión 0.2.1…</p><a href="https://www.inegi.org.mx/servicios/catalogoUnico.html" target="_blank" rel="noopener noreferrer">Fuente: INEGI (diciembre 2025)</a><p>Derivado de la topología municipal de GeoSOCIAL.</p></div>
       <hr>
       <h3>Catálogo y presencias</h3>
       <div class="data-status"><span>Especies integradas</span><strong>—</strong><small>Pendiente de validación</small></div>
@@ -85,6 +85,12 @@
     </aside>
   </main>
   <footer class="app-footer"><span>Nombre provisional · DendroAtlas Veracruz</span><span>Etapa 1B — pendiente de aprobación</span></footer>
-  <script type="module" src="./src/app.js"></script>
+  <script type="module">
+    const status = document.getElementById("boundary-status");
+    import("./src/dendroatlas-0.2.1.js").catch(error => {
+      status.textContent = "Error al iniciar la versión 0.2.1: " + (error?.message || "módulo no disponible");
+      console.error("DendroAtlas 0.2.1:", error);
+    });
+  </script>
 </body>
 </html>

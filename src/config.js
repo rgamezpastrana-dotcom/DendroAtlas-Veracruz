@@ -1,6 +1,6 @@
 export const APP = Object.freeze({
   name: "DendroAtlas Veracruz",
-  version: "0.2.0",
+  version: "0.2.1",
   stage: "1B"
 });
 export const MAP = Object.freeze({
