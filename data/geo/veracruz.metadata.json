@@ -1,0 +1,55 @@
+{
+  "source": "INEGI — Marco Geoestadístico, diciembre de 2025 (derivado por GeoSOCIAL)",
+  "source_documentation": "https://www.inegi.org.mx/servicios/catalogoUnico.html",
+  "direct_entity_service": "https://gaia.inegi.org.mx/wscatgeo/v2/geo/mgee/30",
+  "direct_entity_service_checked": false,
+  "source_archive": "GeoSOCIAL-main.zip",
+  "source_archive_sha256": "901bcc567c99f55ebb8e412de883e15bc278186a359d882f05382998b2f7bad4",
+  "source_member": "GeoSOCIAL-main/public/data/geo/municipios_municipal/30.topo.json",
+  "source_member_sha256": "456af4c41ee752790ea96adeb103dc5c652a5acd3a89dbb5fa91b4f407d7bd60",
+  "source_manifest_generated": "2026-12-21T18:26:37.197Z",
+  "source_topology_generated": "2026-12-21T15:13:45.067Z",
+  "source_metadata": {
+    "Fuente_informacion_vectorial": "INEGI. Marco Geoestadístico, diciembre de 2025",
+    "cve_ent": "30",
+    "nivel_detalle": "municipal",
+    "metodo_simplificacion": "Resolución máxima oficial INEGI limpiada topológicamente (100%, rejilla uniforme 1e-6°)"
+  },
+  "source_methodology": {
+    "source": "INEGI Marco Geoestadístico (misma edición oficial para entidades y municipios)",
+    "cleaningRule": "Limpieza topológica nacional unificada (Mapshaper -clean gap-fill-area=0.01km2) que corrige únicamente traslapes y microhuecos espurios (< 1 ha) sin rellenar cuerpos de agua ni huecos geográficos legítimos.",
+    "stateDerivation": "Límites estatales derivados mediante disolución topológica (-dissolve cve_ent) de los municipios oficiales limpiados y verificados contra mgee original del INEGI.",
+    "multiScaleLod": {
+      "nacional": "TopoJSON (8% Visvalingam ponderado con preservación topológica, keep-shapes, q=1e5)",
+      "estatal": "TopoJSON (35% Visvalingam ponderado sobre topología nacional unificada, keep-shapes, q=1e6)",
+      "municipal": "TopoJSON (100% resolución máxima oficial limpiada, keep-shapes, q=1e6)"
+    },
+    "singlePassBorders": "Fronteras municipales y estatales dibujadas en una sola pasada mediante topojson.mesh() para evitar doble trazo de bordes compartidos y artefactos de unión."
+  },
+  "original_or_derived": "Derivado de la disolución de municipios oficiales, no descarga directa de AGEE.",
+  "retained_simplification": "Sin simplificación adicional; cuantización preexistente de 1e-6 grados.",
+  "crs": "EPSG:4326 (longitud, latitud; datum representado en WGS84)",
+  "bbox": [
+    -98.681547,
+    17.136965,
+    -93.60794,
+    22.471751
+  ],
+  "geometry_type": "MultiPolygon",
+  "polygon_count": 3,
+  "ring_count": 3,
+  "coordinate_count_including_closure": 58308,
+  "geodesic_area_km2": 71829.8235,
+  "geodesic_method": "PROJ geod_polygonarea, WGS84, anillos interiores restados",
+  "validation": {
+    "state_valid": true,
+    "municipal_count": 212,
+    "municipal_invalid": [],
+    "municipal_union_valid": true,
+    "topologically_equal_to_union": true,
+    "state_area_degree2": 6.179447989603976,
+    "symmetric_difference_degree2": 0.0,
+    "symmetric_difference_pct": 0.0
+  },
+  "geojson_sha256": "2d61782fbb05ac58daaac3dba7263857699c4e87afac636c4c0826a1c0aa02a7"
+}

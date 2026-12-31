@@ -24,7 +24,7 @@ server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,directory=s
 Thread(target=server.serve_forever,daemon=True).start()
 url=f"http://127.0.0.1:{server.server_port}/{base.name}/"
 try:
-    for path in ["index.html","assets/styles.css","src/app.js","src/config.js","src/map.js","src/geo.js","docs/AUDITORIA-1A.md"]:
+    for path in ["index.html","assets/styles.css","src/app.js","src/config.js","src/map.js","src/geo.js","docs/AUDITORIA-1A.md","docs/AUDITORIA-1B.md","src/boundary.js","src/boundary-geometry.js","data/geo/veracruz.geojson","data/geo/veracruz.metadata.json"]:
         with urlopen(url+path) as r:
             assert r.status==200 and len(r.read())>0,path
 finally:

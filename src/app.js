@@ -1,5 +1,6 @@
 import {SOURCES} from "./config.js";
 import {TileMap} from "./map.js";
+import {BoundaryLayer} from "./boundary.js";
 const map=new TileMap(document.getElementById("map"));
 const buttons=[...document.querySelectorAll(".nav-button")];
 const panels=[...document.querySelectorAll(".panel")];
@@ -22,4 +23,6 @@ for(const source of SOURCES){
   card.append(h,description,a,document.createElement("br"),p);
   document.getElementById("source-grid").append(card);
 }
+const boundary=new BoundaryLayer(map);
 showPanel("map");
+boundary.load();

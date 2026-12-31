@@ -36,3 +36,8 @@ test("Mapa: errores de teselas y reintento",()=>{
   for(const item of map.tiles.values())item.img.fire("load");
   assert.equal(elements.get("map-status").hidden,true);assert.equal(elements.get("retry-map").hidden,true);
 });
+test("Mapa: centrado después de integrar el límite geográfico",()=>{
+ const {map,elements,render}=setup();map.studyBounds=[-98.681547,17.136965,-93.60794,22.471751];
+ elements.get("center-map").fire("click");render();assert.ok(map.center.lon>-97&&map.center.lon<-96);assert.ok(map.center.lat>19&&map.center.lat<20);
+ assert.ok(map.zoom>=6&&map.zoom<=8);
+});

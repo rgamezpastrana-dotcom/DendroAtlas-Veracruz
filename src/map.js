@@ -1,5 +1,6 @@
 import {MAP} from "./config.js";
 import {clamp, project, unproject, visibleTiles} from "./geo.js";
+import {fitStudyBounds} from "./boundary-geometry.js";
 export class TileMap {
   constructor(element){
     this.el=element;this.layer=document.getElementById("tiles");this.status=document.getElementById("map-status");
@@ -18,7 +19,12 @@ export class TileMap {
     new ResizeObserver(()=>this.requestRender()).observe(this.el);
   }
   setActive(active){this.active=active;if(active)this.requestRender();}
-  reset(){this.center={...MAP.center};this.zoom=MAP.zoom;this.requestRender();}
+  reset(){
+    if(this.studyBounds&&this.el.clientWidth&&this.el.clientHeight){
+      const view=fitStudyBounds(this.studyBounds,this.el.clientWidth,this.el.clientHeight);this.center=view.center;this.zoom=view.zoom;
+    }else{this.center={...MAP.center};this.zoom=MAP.zoom;}
+    this.requestRender();
+  }
   changeZoom(delta){this.zoom=clamp(this.zoom+delta,MAP.minZoom,MAP.maxZoom);this.requestRender();}
   pan(dx,dy){const p=project(this.center.lat,this.center.lon,this.zoom);this.center=unproject(p.x-dx,p.y-dy,this.zoom);this.requestRender();}
   keyDown(e){
@@ -56,5 +62,6 @@ export class TileMap {
     document.getElementById("map-position").textContent="Centro: "+this.center.lat.toFixed(3)+"°, "+this.center.lon.toFixed(3)+"°";
     document.getElementById("map-zoom").textContent="Zoom: "+this.zoom;
     this.zoomIn.disabled=this.zoom>=MAP.maxZoom;this.zoomOut.disabled=this.zoom<=MAP.minZoom;this.updateStatus();
+    this.onViewChange?.({width,height,center:this.center,zoom:this.zoom});
   }
 }

@@ -7,3 +7,15 @@
 @media(max-width:560px){.header{padding:14px 12px;min-height:70px;gap:9px}.header h1{font-size:19px}.header p{font-size:11px}.brand-mark{width:32px;height:32px;font-size:25px}.version{font-size:10px}.workspace{display:block}.sidebar{padding:8px 10px;border-right:0;border-bottom:1px solid var(--line)}.sidebar .section-label,.sidebar-bottom{display:none}.sidebar nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.nav-button{justify-content:center;padding:10px 4px;font-size:11px;gap:4px}.nav-symbol{font-size:14px}.content{padding:12px}.panel-heading{display:block}.panel-heading h2{font-size:20px}.secondary-button{margin-top:10px}.map{height:50vh;min-height:310px}.map-footer{font-size:10px;gap:5px 10px}.app-footer{flex-wrap:wrap;padding:10px 12px}}
 
 .retry-map{position:absolute;top:13px;right:13px;z-index:2;background:#fff;border:1px solid #b8cbbf;border-radius:6px;color:#234536;padding:9px;font-size:12px;font-weight:650}.retry-map[hidden]{display:none}
+
+/* Etapa 1B: capa cartográfica; conserva el ancho máximo y las reglas adaptables 1A. */
+.study-boundary{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.boundary-legend{position:absolute;top:13px;right:13px;z-index:2;background:#fffffff2;border:1px solid #c7d7ca;border-radius:5px;padding:7px 10px;color:#254d3b;font-size:11px;display:flex;align-items:center;gap:6px;pointer-events:none}
+.boundary-legend[hidden]{display:none}
+.boundary-legend span{width:17px;height:12px;border:2px solid #14553f;background:rgba(27,117,77,.08);display:inline-block}
+.retry-map{top:45px}
+.boundary-control{margin-top:17px;font-size:12px;color:#3f5648}
+.boundary-control label{display:flex;align-items:center;gap:6px;font-weight:650}
+.boundary-control input{accent-color:#19523e;margin:0;width:15px;height:15px}
+.boundary-control p{margin:7px 0;font-size:11px}
+.boundary-control a{font-size:11px}
